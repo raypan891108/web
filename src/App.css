@@ -72,7 +72,7 @@
 }
 
 .sidebar-header .subtitle {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   margin: 0;
   font-family: var(--mono);
@@ -251,7 +251,7 @@
 }
 
 .card .meta {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
   margin-bottom: 12px;
   font-family: var(--mono);
@@ -266,7 +266,7 @@
 
 .tag {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   padding: 3px 10px;
   border-radius: 4px;
   background: var(--surface-3);
@@ -283,7 +283,7 @@
 
 /* Skills 頁專用：比一般 tag 大一點、hover 有 glow */
 .tag-skill {
-  font-size: 13px;
+  font-size: 14px;
   padding: 6px 14px;
   border-radius: 6px;
   background: var(--surface-3);
@@ -307,6 +307,7 @@
 }
 
 .hero-badge {
+  white-space: nowrap;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -316,7 +317,7 @@
   background: var(--surface);
   border: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--text-muted);
 }
 
@@ -483,7 +484,7 @@
 
 .section-title {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.15em;
   text-transform: uppercase;
@@ -671,7 +672,7 @@
 }
 
 .contact-item .icon {
-  font-size: 24px;
+  color: var(--accent);
   width: 48px;
   height: 48px;
   display: flex;
@@ -691,7 +692,7 @@
 
 .contact-item .label {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 13px;
   color: var(--text-muted);
   margin-bottom: 2px;
   text-transform: uppercase;
@@ -763,5 +764,58 @@
   }
   .hero h1 {
     font-size: 40px;
+  }
+}
+
+/* ═══════════════════════ A 類調整 ═══════════════════════ */
+/* 名字不被拆成兩行 */
+.hero h1 .gradient {
+  white-space: nowrap;
+}
+
+.nav-item svg,
+.btn svg {
+  flex-shrink: 0;
+}
+
+/* 作品截圖 */
+.project-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1200 / 630;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+/* Skills：主力 / 使用過 */
+.skill-tier + .skill-tier {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+
+.skill-tier-label {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-bottom: 10px;
+}
+
+.tag-skill.tag-core {
+  color: var(--text);
+  border-color: rgba(110, 231, 183, 0.45);
+}
+
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 32px;
+  }
+  /* 手機上只留「available from 2026/09」，避免擠成兩行 */
+  .hero-badge-extra {
+    display: none;
   }
 }

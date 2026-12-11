@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import Sidebar from './Sidebar'
 import Home from './pages/Home'
@@ -10,12 +10,29 @@ import Awards from './pages/Awards'
 import Contact from './pages/Contact'
 import './App.css'
 
+const PAGE_TITLES = {
+  '/experience': 'Experience',
+  '/education': 'Education',
+  '/projects': 'Projects',
+  '/skills': 'Skills',
+  '/awards': 'Awards',
+  '/contact': 'Contact',
+}
+
 function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const location = useLocation()
 
   const toggleSidebar = () => setSidebarOpen((v) => !v)
   const closeSidebar = () => setSidebarOpen(false)
+
+  // 每頁有自己的分頁標題
+  useEffect(() => {
+    const page = PAGE_TITLES[location.pathname]
+    document.title = page
+      ? `${page} | 潘柏睿 Ray Pan`
+      : '潘柏睿 Ray Pan | AI / Backend Engineer'
+  }, [location.pathname])
 
   return (
     <div className="app-container">

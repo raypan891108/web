@@ -9,7 +9,7 @@ export const profile = {
   title: 'AI / Backend Engineer',
   tagline:
     '橫跨後端工程與 AI 開發的跨域整合者 — 既能用 Java 把系統穩穩交付上線，也能用 PyTorch 把模型從零訓練到部署。',
-  location: '台北市大安區 · Taipei, Taiwan',
+  location: '台北 · Taipei, Taiwan',
   email: 'raypan891108@gmail.com',
   github: 'https://github.com/raypan891108',
   resumeUrl: '#',                            // ← 若有 PDF 履歷，放這裡
@@ -54,6 +54,7 @@ export const educations = [
 ]
 
 // ───────── 專案 (Projects) ─────────
+// category: 'side' 是興趣作品，其餘是主要作品；image 放 public/ 底下的路徑
 export const projects = [
   {
     name: 'TSIA — 台股智能分析平台',
@@ -92,12 +93,21 @@ export const projects = [
     link: '#',
   },
   {
+    name: '智慧型彩色電子紙晶片系統開發',
+    period: '產學合作 · 元太科技',
+    description:
+      '參與三項子議題：(1) Different FL luminance with same color tone — combine FL control with ALS sensor；(2) Improve the Dithering Quality and Color temperature uniformity；(3) Blooming Improvement and Multiple Voltage Level Driving。此產學經驗成為碩士論文研究方向（ALS + 電子紙影像補償）之延伸基礎。',
+    tags: ['Embedded', 'E-Ink', 'ALS Sensor', 'Industry Collaboration'],
+    link: '#',
+  },
+  {
     name: 'Pokemon TCG 助手',
     period: '2026/11 · 個人專案',
     description:
       '自動追蹤台灣、日本、美國三地 Pokemon TCG 的新商品、活動與比賽，台灣賽事標在互動地圖上，並可訂閱成 iPhone 行事曆。另有日本單卡價格查詢與價格提醒、卡拍拍／網拍倉庫（成本、手續費、淨利計算與 CSV 匯出）、Limitless 主流牌組推薦，新資料與報名截止會透過 Discord 推播。',
     tags: ['Node.js', 'Express', 'Web Scraping', 'node-cron', 'Vite', 'Leaflet', 'Discord Webhook'],
     link: 'https://github.com/raypan891108/pokemon-tcg-assistant',
+    category: 'side',
   },
   {
     name: '3D ASCII 聖誕樹',
@@ -107,6 +117,9 @@ export const projects = [
     tags: ['JavaScript', 'Canvas 2D', 'Web Audio API', '3D Projection', 'Creative Coding'],
     link: 'https://github.com/raypan891108/ChristmasTree',
     demo: 'https://raypan891108.github.io/ChristmasTree/',
+    image: 'projects/christmas-tree.jpg',
+    imageAlt: '用 ASCII 字元畫成的 3D 聖誕樹，掛著彩色燈泡，背景下著雪',
+    category: 'side',
   },
   {
     name: 'TCG 戰績本 — PTCG 比賽戰績 iOS App',
@@ -115,6 +128,7 @@ export const projects = [
       '記錄 Pokemon TCG 比賽每一輪的對手牌組、先後攻與勝負，自動計算對各牌組的勝率，支援 BO3 規則、CSV 匯出與資料備份還原。勝率計算與 BO3 規則獨立成純 Swift 套件並撰寫單元測試，App 本身也有 UI 自動化測試。',
     tags: ['Swift', 'SwiftUI', 'SwiftData', 'iOS', 'XCTest'],
     link: '#',
+    category: 'side',
   },
   {
     name: 'ClaudePulse — Claude 用量監控 macOS App',
@@ -123,6 +137,7 @@ export const projects = [
       '常駐在 macOS 選單列的小工具，即時顯示 Claude 訂閱方案的 5 小時 Session 與每週用量、重置倒數。深色霓虹風格介面，內建五種主題，token 存放在 macOS 鑰匙圈。',
     tags: ['Swift', 'SwiftUI', 'macOS', 'Menu Bar App', 'Keychain'],
     link: '#',
+    category: 'side',
   },
   {
     name: '結合區塊鏈與智能合約之影像物件版權研究',
@@ -140,66 +155,55 @@ export const projects = [
     tags: ['Mobile App', 'Cognitive Science', 'Big Data'],
     link: '#',
   },
-  {
-    name: '智慧型彩色電子紙晶片系統開發',
-    period: '產學合作 · 元太科技',
-    description:
-      '參與三項子議題：(1) Different FL luminance with same color tone — combine FL control with ALS sensor；(2) Improve the Dithering Quality and Color temperature uniformity；(3) Blooming Improvement and Multiple Voltage Level Driving。此產學經驗成為碩士論文研究方向（ALS + 電子紙影像補償）之延伸基礎。',
-    tags: ['Embedded', 'E-Ink', 'ALS Sensor', 'Industry Collaboration'],
-    link: '#',
-  },
 ]
 
 // ───────── 技能 (Skills) ─────────
-// 改成 tag-style chips：分組列出技術名稱，不打自評百分比（資深 HR 不愛 % bar）
+// core：實際專案或工作中主要使用、可以被深入追問的技能
+// familiar：用過、做過練習或小型專案的技能
 export const skillGroups = [
   {
     category: 'Backend Engineering',
-    items: [
+    core: [
       'Java',
       'Spring Framework',
       'RESTful API Design',
       'Python',
       'FastAPI',
-      'Node.js / Express',
       'MySQL',
-      'MS SQL',
       'PostgreSQL',
       'SQL Query Optimization',
-      'Postman / API Testing',
     ],
+    familiar: ['MS SQL', 'Node.js / Express', 'Postman / API Testing'],
   },
   {
     category: 'AI / Machine Learning',
-    items: [
+    core: [
       'PyTorch',
-      'TensorFlow',
       'scikit-learn',
       'LightGBM',
-      'CNN / Object Detection',
-      'OpenCV',
-      'NLP',
       'OpenAI GPT API',
-      'Model Drift Monitoring',
       'MLOps Pipeline',
       'Knowledge Distillation',
       'ONNX Runtime / INT8 Quantization',
+    ],
+    familiar: [
+      'TensorFlow',
+      'CNN / Object Detection',
+      'OpenCV',
+      'NLP',
+      'Model Drift Monitoring',
       'Edge AI (Raspberry Pi)',
     ],
   },
   {
     category: 'Frontend & Tools',
-    items: [
-      'JavaScript',
-      'React',
+    core: ['JavaScript', 'React', 'Git / GitHub', 'Docker Compose', 'Linux / Bash'],
+    familiar: [
       'Vite',
       'Swift / SwiftUI',
       'Canvas / Web Audio API',
-      'Git / GitHub',
-      'Docker Compose',
       'Nginx',
       'n8n Workflow',
-      'Linux / Bash',
     ],
   },
 ]

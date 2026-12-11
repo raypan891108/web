@@ -1,14 +1,15 @@
 import { Link, useLocation } from 'react-router-dom'
 import { profile } from './data/profile'
+import Icon from './components/Icon'
 
 const NAV = [
-  { to: '/', icon: '🏠', label: 'Home' },
-  { to: '/experience', icon: '💼', label: 'Experience' },
-  { to: '/education', icon: '🎓', label: 'Education' },
-  { to: '/projects', icon: '💻', label: 'Projects' },
-  { to: '/skills', icon: '🛠', label: 'Skills' },
-  { to: '/awards', icon: '🏆', label: 'Awards' },
-  { to: '/contact', icon: '📧', label: 'Contact' },
+  { to: '/', icon: 'home', label: 'Home' },
+  { to: '/experience', icon: 'briefcase', label: 'Experience' },
+  { to: '/education', icon: 'graduation', label: 'Education' },
+  { to: '/projects', icon: 'code', label: 'Projects' },
+  { to: '/skills', icon: 'layers', label: 'Skills' },
+  { to: '/awards', icon: 'award', label: 'Awards' },
+  { to: '/contact', icon: 'mail', label: 'Contact' },
 ]
 
 function Sidebar({ isOpen, onClose }) {
@@ -30,7 +31,7 @@ function Sidebar({ isOpen, onClose }) {
             className={`nav-item ${location.pathname === item.to ? 'active' : ''}`}
             onClick={onClose}
           >
-            <span>{item.icon}</span>
+            <Icon name={item.icon} />
             <span>{item.label}</span>
           </Link>
         ))}

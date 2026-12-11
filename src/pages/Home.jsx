@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { profile, projects } from '../data/profile'
 import Typewriter from '../components/Typewriter'
+import Icon from '../components/Icon'
 
 const PHRASES = [
   'Backend + AI 跨域整合者。',
@@ -17,7 +18,10 @@ function Home() {
       <section className="hero">
         <div className="hero-badge">
           <span className="dot" />
-          <span>available from 2026/09 · open to opportunities</span>
+          <span>
+            available from 2026/09
+            <span className="hero-badge-extra"> · open to opportunities</span>
+          </span>
         </div>
 
         <h1>
@@ -35,7 +39,7 @@ function Home() {
             <span className="arrow">→</span>
           </Link>
           <Link to="/contact" className="btn">
-            <span>📧</span>
+            <Icon name="mail" size={16} />
             <span>聯絡我</span>
           </Link>
           {profile.resumeUrl && profile.resumeUrl !== '#' && (
@@ -45,7 +49,7 @@ function Home() {
               rel="noreferrer"
               className="btn"
             >
-              <span>📄</span>
+              <Icon name="file" size={16} />
               <span>下載履歷</span>
             </a>
           )}

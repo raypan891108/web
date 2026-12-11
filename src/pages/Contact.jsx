@@ -1,26 +1,27 @@
 import { profile } from '../data/profile'
+import Icon from '../components/Icon'
 
 const items = [
   {
-    icon: '📧',
+    icon: 'mail',
     label: 'Email',
     value: profile.email,
     href: `mailto:${profile.email}`,
   },
   {
-    icon: '🐙',
+    icon: 'github',
     label: 'GitHub',
     value: profile.github.replace(/^https?:\/\//, ''),
     href: profile.github,
   },
   {
-    icon: '📍',
+    icon: 'pin',
     label: 'Location',
     value: profile.location,
     href: null,
   },
   {
-    icon: '🗓',
+    icon: 'calendar',
     label: 'Available',
     value: '2026/09/01',
     href: null,
@@ -45,7 +46,9 @@ function Contact() {
               rel="noreferrer"
               className="contact-item"
             >
-              <div className="icon">{it.icon}</div>
+              <div className="icon">
+                <Icon name={it.icon} size={22} />
+              </div>
               <div>
                 <div className="label">{it.label}</div>
                 <div className="value">{it.value}</div>
@@ -53,7 +56,9 @@ function Contact() {
             </a>
           ) : (
             <div key={it.label} className="contact-item">
-              <div className="icon">{it.icon}</div>
+              <div className="icon">
+                <Icon name={it.icon} size={22} />
+              </div>
               <div>
                 <div className="label">{it.label}</div>
                 <div className="value">{it.value}</div>
