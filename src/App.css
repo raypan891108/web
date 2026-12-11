@@ -610,10 +610,12 @@
 .timeline-item::before {
   content: '';
   position: absolute;
-  left: -27px;
+  /* 圓心對齊直線：直線中心在 timeline 左邊 7px，圓寬 18px（含邊框，維持原本大小） */
+  box-sizing: border-box;
+  left: -30px;
   top: 8px;
-  width: 14px;
-  height: 14px;
+  width: 18px;
+  height: 18px;
   border-radius: 50%;
   background: var(--bg);
   border: 2px solid var(--accent);
