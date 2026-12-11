@@ -17,7 +17,17 @@ function Projects() {
               p.name
             )}
           </h3>
-          <div className="meta">{p.period}</div>
+          <div className="meta">
+            {p.period}
+            {p.demo && (
+              <>
+                {' · '}
+                <a href={p.demo} target="_blank" rel="noreferrer">
+                  Live Demo ↗
+                </a>
+              </>
+            )}
+          </div>
           <p style={{ margin: 0, color: 'var(--text-muted)' }}>{p.description}</p>
           <div className="tag-list">
             {p.tags.map((t) => (

@@ -49,7 +49,7 @@ export const educations = [
     degree: '資訊工程學系 · 學士',
     period: '2021/09 – 2024/07',
     description:
-      '奠定軟體工程基礎；參與國科會大專生研究計畫；2021 淡江創新創意競賽第四名。',
+      '奠定軟體工程基礎；撰寫並申請國科會大專生研究計畫；2021 淡江創新創意競賽第四名。',
   },
 ]
 
@@ -75,10 +75,60 @@ export const projects = [
     link: 'https://github.com/raypan891108/TSIA',
   },
   {
-    name: '結合區塊鏈與智能合約之影像物件版權研究',
-    period: '2021/01 – 2021/03 · 國科會大專生研究計畫',
+    name: 'E6 Halftone UNet — 六色電子紙 AI 半色調模型',
+    period: '2026/05 – 進行中 · 研究專案',
     description:
-      '研究計畫主持學生，獨立完成從文獻回顧、系統設計到原型實作。跨領域整合電腦視覺（影像物件辨識）+ 區塊鏈（版權不可篡改登記）+ 智能合約（自動化授權邏輯）。三個月內從零閱讀論文、設計架構、完成 prototype。',
+      '把任意 RGB 影像轉成 E Ink Spectra 6 六色電子紙可顯示的半色調影像。以 U-Net + Gumbel-Softmax 讓量化步驟可微分，直接以 CIELab ΔE 為訓練目標；解碼器改用 PixelShuffle，同時解決 ConvTranspose 的棋盤偽影與 Bilinear 的過度平滑。輕量版以知識蒸餾把 95M 參數的教師模型壓成 0.43M 參數的學生模型，再做 INT8 量化（ONNX 僅 487 KB），在 Raspberry Pi 4 CPU 上 4.59 秒處理一張 1600×1200 影像，ΔE 只比教師模型高 0.31。',
+    tags: [
+      'PyTorch',
+      'U-Net',
+      'Gumbel-Softmax',
+      'Knowledge Distillation',
+      'ONNX Runtime',
+      'INT8 Quantization',
+      'Raspberry Pi',
+      'E-Ink',
+    ],
+    link: '#',
+  },
+  {
+    name: 'Pokemon TCG 助手',
+    period: '2026/11 · 個人專案',
+    description:
+      '自動追蹤台灣、日本、美國三地 Pokemon TCG 的新商品、活動與比賽，台灣賽事標在互動地圖上，並可訂閱成 iPhone 行事曆。另有日本單卡價格查詢與價格提醒、卡拍拍／網拍倉庫（成本、手續費、淨利計算與 CSV 匯出）、Limitless 主流牌組推薦，新資料與報名截止會透過 Discord 推播。',
+    tags: ['Node.js', 'Express', 'Web Scraping', 'node-cron', 'Vite', 'Leaflet', 'Discord Webhook'],
+    link: 'https://github.com/raypan891108/pokemon-tcg-assistant',
+  },
+  {
+    name: '3D ASCII 聖誕樹',
+    period: '2026/11 · 個人作品',
+    description:
+      '只用一個 HTML 檔、不靠任何框架：約 20,000 個點在 Canvas 2D 上做 3D 旋轉、投影與深度測試，畫成會轉動的 ASCII 聖誕樹；Jingle Bells 由 Web Audio API 即時合成，燈光跟著節拍閃爍。在網址加上名字和祝福就能變成個人化的聖誕卡片，也能產生 QR 卡片分享。',
+    tags: ['JavaScript', 'Canvas 2D', 'Web Audio API', '3D Projection', 'Creative Coding'],
+    link: 'https://github.com/raypan891108/ChristmasTree',
+    demo: 'https://raypan891108.github.io/ChristmasTree/',
+  },
+  {
+    name: 'TCG 戰績本 — PTCG 比賽戰績 iOS App',
+    period: '2026/12 · 個人專案',
+    description:
+      '記錄 Pokemon TCG 比賽每一輪的對手牌組、先後攻與勝負，自動計算對各牌組的勝率，支援 BO3 規則、CSV 匯出與資料備份還原。勝率計算與 BO3 規則獨立成純 Swift 套件並撰寫單元測試，App 本身也有 UI 自動化測試。',
+    tags: ['Swift', 'SwiftUI', 'SwiftData', 'iOS', 'XCTest'],
+    link: '#',
+  },
+  {
+    name: 'ClaudePulse — Claude 用量監控 macOS App',
+    period: '2026/07 · 個人專案',
+    description:
+      '常駐在 macOS 選單列的小工具，即時顯示 Claude 訂閱方案的 5 小時 Session 與每週用量、重置倒數。深色霓虹風格介面，內建五種主題，token 存放在 macOS 鑰匙圈。',
+    tags: ['Swift', 'SwiftUI', 'macOS', 'Menu Bar App', 'Keychain'],
+    link: '#',
+  },
+  {
+    name: '結合區塊鏈與智能合約之影像物件版權研究',
+    period: '2021/01 – 2021/03 · 國科會大專生研究計畫申請',
+    description:
+      '撰寫研究計畫，獨立完成從文獻回顧、系統設計到原型實作。跨領域整合電腦視覺（影像物件辨識）+ 區塊鏈（版權不可篡改登記）+ 智能合約（自動化授權邏輯）。三個月內從零閱讀論文、設計架構、完成 prototype。',
     tags: ['Blockchain', 'Smart Contract', 'Computer Vision', 'Research'],
     link: '#',
   },
@@ -111,6 +161,7 @@ export const skillGroups = [
       'RESTful API Design',
       'Python',
       'FastAPI',
+      'Node.js / Express',
       'MySQL',
       'MS SQL',
       'PostgreSQL',
@@ -131,6 +182,9 @@ export const skillGroups = [
       'OpenAI GPT API',
       'Model Drift Monitoring',
       'MLOps Pipeline',
+      'Knowledge Distillation',
+      'ONNX Runtime / INT8 Quantization',
+      'Edge AI (Raspberry Pi)',
     ],
   },
   {
@@ -139,6 +193,8 @@ export const skillGroups = [
       'JavaScript',
       'React',
       'Vite',
+      'Swift / SwiftUI',
+      'Canvas / Web Audio API',
       'Git / GitHub',
       'Docker Compose',
       'Nginx',
@@ -159,11 +215,11 @@ export const awards = [
     link: '#',
   },
   {
-    title: '國科會大專生研究計畫主持人',
+    title: '國科會大專生研究計畫投稿',
     venue: 'NSTC Taiwan',
     year: '2021',
     description:
-      '「結合區塊鏈與智能合約之影像物件版權研究」— 獨立通過大專生研究計畫審核並擔任主持學生。',
+      '「結合區塊鏈與智能合約之影像物件版權研究」— 獨立撰寫並提出國科會大專生研究計畫申請。',
     link: '#',
   },
   {

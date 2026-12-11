@@ -4,7 +4,7 @@ function Awards() {
   return (
     <div>
       <h1 className="page-title">Awards</h1>
-      <p className="page-subtitle">competitions, certifications & research grants</p>
+      <p className="page-subtitle">competitions & research</p>
 
       {awards.map((a) => (
         <div className="card" key={a.title}>
